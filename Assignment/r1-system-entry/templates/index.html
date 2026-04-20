@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Recommendation System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        select, input[type="text"] {
+            width: 60%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #ff7a18;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e56700;
+        }
+
+        .result {
+            background: #eaf3ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚀 Career Recommendation System</h1>
+
+    <!-- Decision Tree -->
+    <div class="card">
+        <h2>🧠 Decision Tree</h2>
+
+        <form method="post">
+            <input type="hidden" name="mode" value="tree">
+
+            <label>Math:</label>
+            <select name="math" required>
+                <option value="" disabled selected>Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <label>Coding:</label>
+            <select name="coding" required>
+                <option value="" disabled selected>Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <label>Design:</label>
+            <select name="design" required>
+                <option value="" disabled selected>Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <label>Business:</label>
+            <select name="business" required>
+                <option value="" disabled selected>Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <br>
+            <button type="submit">Get Career (Tree)</button>
+        </form>
+    </div>
+
+    <!-- AI Agent -->
+    <div class="card">
+        <h2>🤖 AI Agent</h2>
+
+        <form method="post">
+            <input type="hidden" name="mode" value="ai">
+
+            <label>Describe your interests:</label>
+            <input type="text" name="input_text" placeholder="e.g. I like problem solving but not coding" required>
+
+            <br>
+            <button type="submit">Get Career (AI)</button>
+        </form>
+    </div>
+
+    <!-- Result -->
+    <div class="card">
+        <h2>💡 Result</h2>
+
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% else %}
+            <p>No result yet. Please select options above.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
